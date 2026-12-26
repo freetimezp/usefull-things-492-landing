@@ -2,47 +2,43 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
         <meta name="theme-color" content="#e9dfc7" />
-
         <meta
             name="description"
             content="Enter the wasteland. Explore legendary gear in a chaotic comic-book inspired product slider."
         />
 
-        <!--=============== GOOGLE FONTS ===============-->
+        <!-- fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
         <link
             href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
             rel="stylesheet"
         />
 
-        <!--=============== REMIX ICONS ===============-->
+        <!-- remixiocns -->
         <link
-            rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+            rel="stylesheet"
         />
 
-        <!--=============== SWIPER CSS ===============-->
+        <!-- swiper slider -->
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
         />
 
-        <!--=============== CSS ===============-->
+        <!-- styles -->
         <link rel="stylesheet" href="./assets/css/style.css" />
-
         <title>Wasteland Supply</title>
     </head>
 
     <body>
-        <!--=============== PRELOADER ===============-->
+        <!-- preloader -->
         <div class="preloader" id="preloader">
             <div class="bg"></div>
+
             <div class="preloader-content">
                 <span class="preloader-label">INITIALIZING MAYHEM</span>
 
@@ -54,16 +50,13 @@
             </div>
         </div>
 
-        <!--=============== BACKGROUND TEXTURE ===============-->
-
         <div class="noise-overlay"></div>
         <div class="halftone-overlay"></div>
 
-        <!--=============== HEADER ===============-->
+        <!-- header -->
         <header class="header" id="header">
             <nav class="nav container">
-                <!-- Logo -->
-                <a href="#" class="nav-logo" aria-label="Wasteland Supply home">
+                <a href="#" class="nav-logo" aria-label="Wasteland">
                     <span class="nav-logo-icon">
                         <i class="ri-crosshair-2-line"></i>
                     </span>
@@ -74,7 +67,7 @@
                     </span>
                 </a>
 
-                <!-- Navigation -->
+                <!-- nav -->
                 <div class="nav-menu" id="nav-menu">
                     <div class="nav-menu-top">
                         <span class="nav-menu-label">SERIES / #492</span>
@@ -90,28 +83,28 @@
 
                     <ul class="nav-list">
                         <li>
-                            <a href="#home" class="nav-link active-link">
+                            <a href="#" class="nav-link active-link">
                                 HOME
                                 <span>01</span>
                             </a>
                         </li>
 
                         <li>
-                            <a href="#collection" class="nav-link">
+                            <a href="#" class="nav-link">
                                 COLLECTION
                                 <span>02</span>
                             </a>
                         </li>
 
                         <li>
-                            <a href="#arsenal" class="nav-link">
+                            <a href="#" class="nav-link">
                                 ARSENAL
                                 <span>03</span>
                             </a>
                         </li>
 
                         <li>
-                            <a href="#about" class="nav-link">
+                            <a href="#" class="nav-link">
                                 ABOUT
                                 <span>04</span>
                             </a>
@@ -124,7 +117,7 @@
                     </div>
                 </div>
 
-                <!-- Actions -->
+                <!-- actions -->
                 <div class="nav-actions">
                     <span class="nav-status">
                         <span class="status-dot"></span>
@@ -149,11 +142,9 @@
             </nav>
         </header>
 
-        <!--=============== MAIN ===============-->
+        <!-- main -->
         <main class="main" id="home">
-            <!--=============== HERO SLIDER ===============-->
             <section class="hero" id="collection">
-                <!-- Decorative elements -->
                 <div class="hero-decoration">
                     <span class="hero-edition">THE WASTELAND EDITION</span>
 
@@ -170,10 +161,11 @@
                     </div>
                 </div>
 
-                <!-- Swiper -->
+                <!-- slider -->
+
                 <div class="hero-swiper swiper">
                     <div class="swiper-wrapper">
-                        <!-- SLIDE 01 -->
+                        <!-- 01 -->
                         <article
                             class="hero-slide slide-yellow swiper-slide"
                             data-theme="yellow"
@@ -184,7 +176,6 @@
                             </div>
 
                             <div class="slide-grid container">
-                                <!-- Product information -->
                                 <div class="slide-content">
                                     <div class="slide-eyebrow">
                                         <span class="eyebrow-line"></span>
@@ -226,7 +217,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Product image -->
+                                <!-- product img -->
                                 <div class="slide-visual">
                                     <div class="visual-circle"></div>
 
@@ -239,7 +230,7 @@
 
                                     <img
                                         src="./assets/images/product-01.png"
-                                        alt="Legendary wasteland survival jacket"
+                                        alt=""
                                         class="product-image"
                                         draggable="false"
                                     />
@@ -261,7 +252,8 @@
                             </div>
                         </article>
 
-                        <!-- SLIDE 02 -->
+                        <!-- 02 -->
+
                         <article
                             class="hero-slide slide-red swiper-slide"
                             data-theme="red"
@@ -278,10 +270,10 @@
                                         <span>RARE DROP / 002</span>
                                     </div>
 
-                                    <h2 class="slide-title">
+                                    <h1 class="slide-title">
                                         <span>STAY</span>
                                         <span><em>UNTOUCHABLE.</em></span>
-                                    </h2>
+                                    </h1>
 
                                     <p class="slide-description">
                                         No second chances in the wasteland. Get
@@ -313,6 +305,7 @@
                                     </div>
                                 </div>
 
+                                <!-- product img -->
                                 <div class="slide-visual">
                                     <div class="visual-circle"></div>
 
@@ -325,7 +318,7 @@
 
                                     <img
                                         src="./assets/images/product-02.png"
-                                        alt="Epic red wasteland equipment"
+                                        alt=""
                                         class="product-image"
                                         draggable="false"
                                     />
@@ -347,7 +340,8 @@
                             </div>
                         </article>
 
-                        <!-- SLIDE 03 -->
+                        <!-- 03 -->
+
                         <article
                             class="hero-slide slide-blue swiper-slide"
                             data-theme="blue"
@@ -364,10 +358,10 @@
                                         <span>EPIC DROP / 003</span>
                                     </div>
 
-                                    <h2 class="slide-title">
+                                    <h1 class="slide-title">
                                         <span>BREAK</span>
                                         <span>THE <em>RULES.</em></span>
-                                    </h2>
+                                    </h1>
 
                                     <p class="slide-description">
                                         This collection is made for those who
@@ -398,6 +392,7 @@
                                     </div>
                                 </div>
 
+                                <!-- product img -->
                                 <div class="slide-visual">
                                     <div class="visual-circle"></div>
 
@@ -410,7 +405,7 @@
 
                                     <img
                                         src="./assets/images/product-03.png"
-                                        alt="Epic blue wasteland equipment"
+                                        alt=""
                                         class="product-image"
                                         draggable="false"
                                     />
@@ -432,7 +427,8 @@
                             </div>
                         </article>
 
-                        <!-- SLIDE 04 -->
+                        <!-- 04 -->
+
                         <article
                             class="hero-slide slide-purple swiper-slide"
                             data-theme="purple"
@@ -449,10 +445,10 @@
                                         <span>MYTHIC DROP / 004</span>
                                     </div>
 
-                                    <h2 class="slide-title">
+                                    <h1 class="slide-title">
                                         <span>RULE</span>
                                         <span>THE <em>WASTE.</em></span>
-                                    </h2>
+                                    </h1>
 
                                     <p class="slide-description">
                                         For the ones who never back down.
@@ -484,6 +480,7 @@
                                     </div>
                                 </div>
 
+                                <!-- product img -->
                                 <div class="slide-visual">
                                     <div class="visual-circle"></div>
 
@@ -496,7 +493,7 @@
 
                                     <img
                                         src="./assets/images/product-04.png"
-                                        alt="Mythic purple wasteland equipment"
+                                        alt=""
                                         class="product-image"
                                         draggable="false"
                                     />
@@ -519,7 +516,7 @@
                         </article>
                     </div>
 
-                    <!--=============== SLIDER CONTROLS ===============-->
+                    <!-- controls -->
                     <div class="slider-controls container">
                         <div class="slider-pagination">
                             <span class="pagination-current">01</span>
@@ -549,7 +546,7 @@
                     </div>
                 </div>
 
-                <!--=============== SIDE LABELS ===============-->
+                <!-- labels -->
                 <div class="hero-side-label hero-side-left">
                     <span>WELCOME TO THE WASTELAND</span>
                 </div>
@@ -559,7 +556,7 @@
                 </div>
             </section>
 
-            <!--=============== BOTTOM TICKER ===============-->
+            <!-- ticker -->
             <section class="ticker" id="arsenal">
                 <div class="ticker-track">
                     <div class="ticker-content">
@@ -597,7 +594,7 @@
                 </div>
             </section>
 
-            <!--=============== FOOTER ===============-->
+            <!-- footer -->
             <footer class="footer" id="about">
                 <div class="footer-container container">
                     <a href="#" class="footer-logo">
@@ -613,11 +610,9 @@
                         <a href="#" aria-label="Instagram">
                             <i class="ri-instagram-line"></i>
                         </a>
-
                         <a href="#" aria-label="Twitter">
                             <i class="ri-twitter-x-line"></i>
                         </a>
-
                         <a href="#" aria-label="YouTube">
                             <i class="ri-youtube-line"></i>
                         </a>
@@ -626,13 +621,11 @@
             </footer>
         </main>
 
-        <!--=============== GSAP ===============-->
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+        <!-- app scripts -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
 
-        <!--=============== SWIPER ===============-->
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-        <!--=============== MAIN JS ===============-->
         <script src="./assets/js/main.js"></script>
     </body>
 </html>

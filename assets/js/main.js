@@ -1,15 +1,7 @@
-/*===============================================
-    BORDERLANDS — CHAOS SLIDER
-    GSAP + SWIPER
-================================================*/
-
 (() => {
     "use strict";
 
-    /*===============================================
-        CONFIGURATION
-    ===============================================*/
-
+    // config
     const CONFIG = {
         autoplayDelay: 4500,
         transitionSpeed: 1000,
@@ -20,7 +12,7 @@
 
     const SELECTORS = {
         preloader: "#preloader",
-        progress: ".preloader-progress",
+        progressLOAD: ".preloader-progress",
         percentage: ".preloader-number",
 
         header: "#header",
@@ -45,9 +37,7 @@
         "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    /*===============================================
-        DOM ELEMENTS
-    ===============================================*/
+    // DOM
 
     const $ = (selector, parent = document) => parent.querySelector(selector);
 
@@ -57,7 +47,7 @@
 
     const elements = {
         preloader: $(SELECTORS.preloader),
-        preloaderProgress: $(SELECTORS.progress),
+        preloaderProgress: $(SELECTORS.progressLOAD),
         preloaderNumber: $(SELECTORS.percentage),
 
         header: $(SELECTORS.header),
@@ -79,9 +69,7 @@
         navLinks: $$(".nav-link"),
     };
 
-    /*===============================================
-        STATE
-    ===============================================*/
+    // state
 
     const state = {
         swiper: null,
@@ -93,9 +81,7 @@
         pointerY: 0,
     };
 
-    /*===============================================
-        HELPERS
-    ===============================================*/
+    // helpers
 
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -103,9 +89,7 @@
 
     const isGSAPAvailable = () => typeof gsap !== "undefined";
 
-    /*===============================================
-        PRELOADER
-    ===============================================*/
+    // preloader
 
     const initPreloader = () => {
         const preloader = elements.preloader;
@@ -113,6 +97,7 @@
         if (!preloader || !isGSAPAvailable()) {
             preloader?.remove();
             initSwiper();
+
             return;
         }
 
@@ -126,7 +111,7 @@
 
         progressTimeline.to(counter, {
             value: 100,
-            duration: prefersReducedMotion ? 0.1 : 1.5,
+            duration: prefersReducedMotion ? 0.1 : 0.8,
             ease: "power2.inOut",
 
             onUpdate: () => {
@@ -164,9 +149,7 @@
         });
     };
 
-    /*===============================================
-        SLIDE ELEMENTS
-    ===============================================*/
+    // slide elements
 
     const getSlideElements = (slide) => {
         return {
@@ -192,9 +175,7 @@
         };
     };
 
-    /*===============================================
-        TEXT SPLITTING
-    ===============================================*/
+    // Split text
 
     const splitText = (element) => {
         if (!element) return [];
@@ -203,9 +184,7 @@
 
         const words = element.querySelectorAll("span");
 
-        if (words.length === 0) {
-            return [element];
-        }
+        if (words.length === 0) return [element];
 
         const characters = [];
 
@@ -222,7 +201,6 @@
                 span.className = "title-character";
 
                 span.textContent = character === " " ? "\u00A0" : character;
-
                 span.style.display = "inline-block";
 
                 word.appendChild(span);
@@ -230,7 +208,6 @@
                 characters.push(span);
             });
 
-            // Preserve emphasized title styling.
             if (originalContent.includes("<em>")) {
                 const em = word.querySelector("em");
 
@@ -243,9 +220,7 @@
         return characters;
     };
 
-    /*===============================================
-        RESET SLIDE
-    ===============================================*/
+    // reset slide
 
     const resetSlide = (slide) => {
         if (!slide || !isGSAPAvailable()) return;
@@ -291,9 +266,7 @@
         );
     };
 
-    /*===============================================
-        SLIDE ANIMATION
-    ===============================================*/
+    // slide animation
 
     const animateSlide = (slide) => {
         if (!slide || !isGSAPAvailable()) return;
@@ -313,10 +286,10 @@
 
         resetSlide(slide);
 
-        // Split title into individual characters.
         const titleCharacters = splitText(item.title);
 
-        // Initial states.
+        // gsap state
+
         gsap.set(titleCharacters, {
             yPercent: 120,
             rotation: 8,
@@ -332,6 +305,8 @@
             y: 30,
             opacity: 0,
         });
+
+        //
 
         gsap.set(item.meta, {
             y: 20,
@@ -350,6 +325,8 @@
             opacity: 0,
         });
 
+        //
+
         gsap.set(item.circle, {
             scale: 0.4,
             rotation: -90,
@@ -366,6 +343,8 @@
             rotation: -70,
             opacity: 0,
         });
+
+        //
 
         gsap.set(item.tag, {
             scale: 0,
@@ -389,7 +368,8 @@
             opacity: 0,
         });
 
-        // Main timeline.
+        // timeline
+
         const timeline = gsap.timeline({
             defaults: {
                 ease: "power4.out",
@@ -398,162 +378,151 @@
 
         state.animation = timeline;
 
-        // Background typography.
-        timeline.to(
-            item.backgroundWord,
-            {
-                x: 0,
-                opacity: 1,
-                duration: 1.3,
-            },
-            0,
-        );
+        timeline
+            .to(
+                item.backgroundWord,
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 1.3,
+                },
+                0,
+            )
 
-        timeline.to(
-            item.backgroundNumber,
-            {
-                y: 0,
-                opacity: 1,
-                duration: 1.1,
-            },
-            0,
-        );
+            .to(
+                item.backgroundNumber,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.1,
+                },
+                0,
+            )
 
-        // Product circular background.
-        timeline.to(
-            item.circle,
-            {
-                scale: 1,
-                rotation: 0,
-                opacity: 1,
-                duration: 1.3,
-                ease: "elastic.out(1, 0.65)",
-            },
-            0.1,
-        );
+            .to(
+                item.circle,
+                {
+                    scale: 1,
+                    rotation: 0,
+                    opacity: 1,
+                    duration: 1.3,
+                    ease: "elastic.out(1, 0.65)",
+                },
+                0.1,
+            )
 
-        // Eyebrow.
-        timeline.to(
-            item.eyebrow,
-            {
-                x: 0,
-                opacity: 1,
-                duration: 0.7,
-            },
-            0.2,
-        );
+            .to(
+                item.eyebrow,
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.7,
+                },
+                0.2,
+            )
 
-        // Product entrance.
-        timeline.to(
-            item.image,
-            {
-                scale: 1,
-                rotation: 0,
-                y: 0,
-                opacity: 1,
-                duration: 1.4,
-                ease: "elastic.out(1, 0.55)",
-            },
-            0.25,
-        );
+            .to(
+                item.image,
+                {
+                    scale: 1,
+                    rotation: 0,
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.4,
+                    ease: "elastic.out(1, 0.55)",
+                },
+                0.25,
+            )
 
-        // Title character animation.
-        timeline.to(
-            titleCharacters,
-            {
-                yPercent: 0,
-                rotation: 0,
-                opacity: 1,
-                duration: 0.9,
-                stagger: 0.025,
-                ease: "back.out(1.7)",
-            },
-            0.45,
-        );
+            .to(
+                titleCharacters,
+                {
+                    yPercent: 0,
+                    rotation: 0,
+                    opacity: 1,
+                    duration: 0.9,
+                    stagger: 0.025,
+                    ease: "back.out(1.7)",
+                },
+                0.45,
+            )
 
-        // Product shadow.
-        timeline.to(
-            item.shadow,
-            {
-                scaleX: 1,
-                opacity: 1,
-                duration: 0.8,
-            },
-            0.8,
-        );
+            .to(
+                item.shadow,
+                {
+                    scaleX: 1,
+                    opacity: 1,
+                    duration: 0.8,
+                },
+                0.8,
+            )
 
-        // Product explosion.
-        timeline.to(
-            item.burst,
-            {
-                scale: 1,
-                rotation: -12,
-                opacity: 1,
-                duration: 0.7,
-                ease: "back.out(3)",
-            },
-            0.8,
-        );
+            .to(
+                item.burst,
+                {
+                    scale: 1,
+                    rotation: -12,
+                    opacity: 1,
+                    duration: 0.7,
+                    ease: "back.out(3)",
+                },
+                0.8,
+            )
 
-        // Product labels.
-        timeline.to(
-            item.label,
-            {
-                x: 0,
-                rotation: 8,
-                opacity: 1,
-                duration: 0.7,
-            },
-            0.9,
-        );
+            .to(
+                item.label,
+                {
+                    x: 0,
+                    rotation: 8,
+                    opacity: 1,
+                    duration: 0.7,
+                },
+                0.9,
+            )
 
-        timeline.to(
-            item.tag,
-            {
-                scale: 1,
-                rotation: 7,
-                opacity: 1,
-                duration: 0.7,
-                ease: "elastic.out(1, 0.4)",
-            },
-            1,
-        );
+            .to(
+                item.tag,
+                {
+                    scale: 1,
+                    rotation: 7,
+                    opacity: 1,
+                    duration: 0.7,
+                    ease: "elastic.out(1, 0.4)",
+                },
+                1,
+            )
 
-        // Description.
-        timeline.to(
-            item.description,
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-            },
-            0.95,
-        );
+            .to(
+                item.description,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                },
+                0.95,
+            )
 
-        // Product metadata.
-        timeline.to(
-            item.meta,
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.7,
-            },
-            1.05,
-        );
+            .to(
+                item.meta,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.7,
+                },
+                1.05,
+            )
 
-        // Price and button.
-        timeline.to(
-            item.bottom,
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: "back.out(1.5)",
-            },
-            1.15,
-        );
+            .to(
+                item.bottom,
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "back.out(1.5)",
+                },
+                1.15,
+            );
 
-        // Small continuous product movement.
         timeline.add(() => {
             if (state.activeSlide !== slide) return;
 
@@ -567,7 +536,6 @@
             });
         }, 1.8);
 
-        // Comic burst pulse.
         timeline.add(() => {
             if (state.activeSlide !== slide) return;
 
@@ -581,9 +549,7 @@
         }, 2);
     };
 
-    /*===============================================
-        SLIDER PAGINATION
-    ===============================================*/
+    // pagination
 
     const updatePagination = (swiper) => {
         const current = elements.current;
@@ -599,14 +565,12 @@
             gsap.killTweensOf(progress);
 
             gsap.set(progress, {
-                width: `${(currentIndex / CONFIG.totalSlides) * 100}%`,
+                width: `${(currentIndex / CONFIG.totalSlides) * 100}% `,
             });
         }
     };
 
-    /*===============================================
-        AUTOPLAY PROGRESS
-    ===============================================*/
+    // autoplay
 
     const animateProgress = () => {
         const progress = elements.progress;
@@ -628,9 +592,7 @@
         );
     };
 
-    /*===============================================
-        SWIPER INITIALIZATION
-    ===============================================*/
+    // swiper init
 
     const initSwiper = () => {
         if (!elements.swiper) return;
@@ -651,9 +613,7 @@
             },
 
             grabCursor: true,
-
             allowTouchMove: true,
-
             watchSlidesProgress: true,
 
             keyboard: {
@@ -709,9 +669,7 @@
         });
     };
 
-    /*===============================================
-        HEADER ANIMATION
-    ===============================================*/
+    // header
 
     const animateHeader = () => {
         if (!isGSAPAvailable() || prefersReducedMotion) return;
@@ -735,9 +693,7 @@
         );
     };
 
-    /*===============================================
-        MOBILE NAVIGATION
-    ===============================================*/
+    // open & close menu
 
     const openMenu = () => {
         if (!elements.menu || state.menuOpen) return;
@@ -745,9 +701,7 @@
         state.menuOpen = true;
 
         elements.menu.classList.add("show-menu");
-
         elements.toggle?.setAttribute("aria-expanded", "true");
-
         document.body.style.overflow = "hidden";
 
         elements.close?.focus();
@@ -759,9 +713,7 @@
         state.menuOpen = false;
 
         elements.menu.classList.remove("show-menu");
-
         elements.toggle?.setAttribute("aria-expanded", "false");
-
         document.body.style.overflow = "";
 
         elements.toggle?.focus();
@@ -769,7 +721,6 @@
 
     const initNavigation = () => {
         elements.toggle?.addEventListener("click", openMenu);
-
         elements.close?.addEventListener("click", closeMenu);
 
         elements.navLinks.forEach((link) => {
@@ -791,15 +742,11 @@
         });
 
         window.addEventListener("resize", () => {
-            if (window.innerWidth > 700) {
-                closeMenu();
-            }
+            if (window.innerWidth > 700) closeMenu();
         });
     };
 
-    /*===============================================
-        PRODUCT PARALLAX
-    ===============================================*/
+    // parallax
 
     const initProductParallax = () => {
         if (!CONFIG.enableParallax || prefersReducedMotion) return;
@@ -820,15 +767,14 @@
                 const rect = visual.getBoundingClientRect();
 
                 const x = (event.clientX - rect.left) / rect.width - 0.5;
-
                 const y = (event.clientY - rect.top) / rect.height - 0.5;
 
                 const rotateY = clamp(x * 12, -6, 6);
                 const rotateX = clamp(y * -12, -6, 6);
 
                 gsap.to(image, {
-                    rotationY: rotateY,
                     rotationX: rotateX,
+                    rotationY: rotateY,
                     duration: 0.6,
                     ease: "power2.out",
                     overwrite: "auto",
@@ -865,9 +811,7 @@
         });
     };
 
-    /*===============================================
-        SHOPPING CART
-    ===============================================*/
+    // add to cart
 
     const initCart = () => {
         elements.productButtons.forEach((button) => {
@@ -923,10 +867,7 @@
         });
     };
 
-    /*===============================================
-        SCROLL EFFECTS 
-    ===============================================*/
-    // we dont use this , but maybe you need it scroll-header
+    // scroll - i just toggle class to header, if you need - add styles
 
     const initScrollEffects = () => {
         const handleScroll = () => {
@@ -935,16 +876,12 @@
             elements.header?.classList.toggle("scroll-header", scrollY > 50);
         };
 
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
+        window.addEventListener("scroll", handleScroll, { passive: true });
 
         handleScroll();
     };
 
-    /*===============================================
-        PAGE INITIALIZATION
-    ===============================================*/
+    // init
 
     const init = () => {
         initNavigation();
@@ -958,15 +895,9 @@
         if (document.readyState === "complete") {
             initPreloader();
         } else {
-            window.addEventListener("load", initPreloader, {
-                once: true,
-            });
+            window.addEventListener("load", initPreloader, { once: true });
         }
     };
-
-    /*===============================================
-        START APPLICATION
-    ===============================================*/
 
     init();
 })();

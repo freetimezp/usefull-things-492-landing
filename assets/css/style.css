@@ -1,7 +1,9 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap");
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
 
-/*=============== VARIABLES ===============*/
 :root {
     /*========== Colors ==========*/
     --paper: #e9dfc7;
@@ -38,11 +40,18 @@
     --transition: 0.35s ease;
 }
 
-/*=============== RESET ===============*/
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -68,11 +77,6 @@ button {
     cursor: pointer;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
 ul {
     list-style: none;
 }
@@ -83,17 +87,11 @@ img {
     height: auto;
 }
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
 ::selection {
     background: var(--yellow);
     color: var(--ink);
 }
 
-/*=============== REUSABLE ===============*/
 .container {
     width: min(calc(100% - 3rem), var(--container-width));
     margin-inline: auto;
@@ -111,7 +109,7 @@ a {
     letter-spacing: 0.12em;
 }
 
-/*=============== TEXTURE OVERLAYS ===============*/
+/* overlays */
 .noise-overlay,
 .halftone-overlay {
     position: fixed;
@@ -130,12 +128,15 @@ a {
 
 .halftone-overlay {
     opacity: 0.055;
+
     background-image: radial-gradient(var(--ink) 0.8px, transparent 0.8px);
     background-size: 5px 5px;
+
     mix-blend-mode: multiply;
 }
 
-/*=============== PRELOADER ===============*/
+/* preloader */
+
 .preloader {
     position: fixed;
     inset: 0;
@@ -143,6 +144,7 @@ a {
     max-width: 100vw;
     height: 100%;
     max-height: 100svh;
+
     z-index: 1000;
     overflow: hidden;
 
@@ -163,8 +165,8 @@ a {
     background: url(../images/bg.jpg) center center / cover no-repeat;
     background-attachment: fixed;
 
-    opacity: 0.15;
     pointer-events: none;
+    opacity: 0.15;
 }
 
 .preloader-content {
@@ -174,15 +176,19 @@ a {
 .preloader-label {
     display: block;
     margin-bottom: 1rem;
+
     font-family: var(--display-font);
     font-size: 2.8rem;
     font-weight: 900;
+
     text-align: center;
     letter-spacing: 0.04em;
 }
 
 .preloader-bar {
+    width: 100%;
     height: 12px;
+
     border: 2px solid var(--ink);
     background: var(--paper);
     overflow: hidden;
@@ -204,7 +210,8 @@ a {
     text-align: right;
 }
 
-/*=============== HEADER ===============*/
+/* header */
+
 .header {
     position: absolute;
     top: 0;
@@ -226,6 +233,7 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+
     font-family: var(--display-font);
     font-size: 1.7rem;
     font-weight: 900;
@@ -236,11 +244,14 @@ a {
 .nav-logo-icon {
     display: grid;
     place-items: center;
+
     width: 42px;
     height: 42px;
+
     border: 2px solid var(--ink);
     background: var(--yellow);
     box-shadow: 3px 3px 0 var(--ink);
+
     font-size: 1.5rem;
 }
 
@@ -250,6 +261,7 @@ a {
 
 .nav-logo-text span {
     margin-top: 0.25rem;
+
     font-family: var(--body-font);
     font-size: 0.52rem;
     letter-spacing: 0.12em;
@@ -263,12 +275,15 @@ a {
 
 .nav-link {
     position: relative;
+
     display: flex;
     align-items: flex-start;
     gap: 0.3rem;
+
     font-family: var(--display-font);
     font-size: 1.25rem;
     font-weight: 800;
+
     transition: color var(--transition);
 }
 
@@ -282,9 +297,12 @@ a {
     position: absolute;
     left: 0;
     bottom: -0.5rem;
+
     width: 0;
     height: 3px;
+
     background: var(--ink);
+
     transition: width var(--transition);
 }
 
@@ -312,6 +330,7 @@ a {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+
     font-size: 0.57rem;
     font-weight: 700;
 }
@@ -328,11 +347,15 @@ a {
     position: relative;
     display: grid;
     place-items: center;
+
     width: 40px;
     height: 40px;
+
     border: 2px solid var(--ink);
+
     background: var(--paper-light);
     font-size: 1.25rem;
+
     transition:
         color var(--transition),
         background var(--transition),
@@ -349,12 +372,16 @@ a {
     position: absolute;
     top: -8px;
     right: -8px;
+
     display: grid;
     place-items: center;
+
     width: 18px;
     height: 18px;
+
     border: 1px solid var(--ink);
     border-radius: 50%;
+
     background: var(--red);
     color: var(--white);
     font-size: 0.6rem;
@@ -366,7 +393,8 @@ a {
     display: none;
 }
 
-/*=============== HERO ===============*/
+/* hero */
+
 .hero {
     position: relative;
     min-height: 750px;
@@ -384,10 +412,13 @@ a {
     position: relative;
     display: flex;
     align-items: center;
+
     min-height: 750px;
     height: 100%;
+
     overflow: hidden;
     isolation: isolate;
+
     transition: background-color 0.5s ease;
 }
 
@@ -411,7 +442,7 @@ a {
     --slide-accent: var(--red);
 }
 
-/*=============== SLIDE BACKGROUND ===============*/
+/* slide bg */
 .slide-background {
     position: absolute;
     inset: 0;
@@ -424,13 +455,16 @@ a {
     position: absolute;
     top: 50%;
     left: 50%;
+
     font-family: var(--display-font);
     font-size: clamp(12rem, 28vw, 36rem);
     font-weight: 900;
     line-height: 0.7;
     letter-spacing: -0.07em;
+
     white-space: nowrap;
     color: rgba(23, 23, 20, 0.065);
+
     transform: translate(-50%, -50%) rotate(-8deg);
     user-select: none;
 }
@@ -439,28 +473,32 @@ a {
     position: absolute;
     right: 3%;
     bottom: -10%;
+
     font-family: var(--display-font);
     font-size: clamp(12rem, 25vw, 28rem);
     font-weight: 900;
     line-height: 1;
+
     color: rgba(23, 23, 20, 0.055);
+
     -webkit-text-stroke: 2px rgba(23, 23, 20, 0.08);
 }
 
-/*=============== SLIDE GRID ===============*/
 .slide-grid {
     position: relative;
     z-index: 2;
+
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     align-items: center;
     gap: 1rem;
+
     height: 100%;
+
     padding-top: calc(var(--header-height) + 3rem);
     padding-bottom: 6rem;
 }
 
-/*=============== SLIDE CONTENT ===============*/
 .slide-content {
     position: relative;
     z-index: 5;
@@ -471,7 +509,9 @@ a {
     display: flex;
     align-items: center;
     gap: 0.7rem;
+
     margin-bottom: 1.8rem;
+
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -487,8 +527,10 @@ a {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
     font-family: var(--display-font);
     font-size: var(--biggest-font);
+
     font-weight: 900;
     line-height: 0.79;
     letter-spacing: -0.055em;
@@ -509,6 +551,7 @@ a {
     display: inline-block;
     font-style: normal;
     color: var(--slide-accent);
+
     -webkit-text-stroke: 1.5px var(--ink);
     text-shadow: 3px 3px 0 var(--ink);
 }
@@ -516,6 +559,7 @@ a {
 .slide-description {
     max-width: 410px;
     margin-top: 2rem;
+
     font-size: 0.75rem;
     line-height: 1.9;
     font-weight: 400;
@@ -525,18 +569,22 @@ a {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem 1.5rem;
+
     margin-top: 1.7rem;
     padding-top: 0.9rem;
+
     border-top: 1px solid rgba(23, 23, 20, 0.4);
+
     font-size: 0.58rem;
     font-weight: 700;
 }
 
 .slide-bottom {
+    margin-top: 2rem;
+
     display: flex;
     align-items: center;
     gap: 2rem;
-    margin-top: 2rem;
 }
 
 .slide-price {
@@ -563,23 +611,29 @@ a {
     vertical-align: top;
 }
 
-/*=============== PRODUCT BUTTON ===============*/
+/* btn */
 .product-button {
     position: relative;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
+
     min-height: 55px;
     padding: 0.8rem 1rem 0.8rem 1.3rem;
+
     border: 2px solid var(--ink);
     background: var(--ink);
     color: var(--white);
+
     font-family: var(--display-font);
     font-size: 1.2rem;
     font-weight: 900;
     letter-spacing: 0.04em;
+
     box-shadow: 5px 5px 0 var(--white);
+
     transition:
         color var(--transition),
         background var(--transition),
@@ -595,6 +649,7 @@ a {
 .product-button:hover {
     color: var(--ink);
     background: var(--yellow);
+
     transform: translate(-3px, -3px) rotate(-1deg);
     box-shadow: 8px 8px 0 var(--ink);
 }
@@ -603,7 +658,8 @@ a {
     transform: translate(3px, -3px);
 }
 
-/*=============== PRODUCT VISUAL ===============*/
+/* visual */
+
 .slide-visual {
     position: relative;
     display: grid;
@@ -617,14 +673,17 @@ a {
     position: absolute;
     width: min(85%, 530px);
     aspect-ratio: 1;
+
     border: 3px solid var(--ink);
     border-radius: 50%;
+
     background: radial-gradient(
         circle,
         rgba(255, 253, 245, 0.5) 0%,
         rgba(255, 253, 245, 0.15) 60%,
         transparent 61%
     );
+
     box-shadow:
         0 0 0 12px rgba(23, 23, 20, 0.06),
         0 0 0 24px rgba(23, 23, 20, 0.04);
@@ -650,6 +709,7 @@ a {
     bottom: 10%;
     width: 55%;
     height: 8%;
+
     border-radius: 50%;
     background: rgba(23, 23, 20, 0.28);
     filter: blur(15px);
@@ -661,6 +721,7 @@ a {
     width: min(100%, 540px);
     max-height: 540px;
     object-fit: contain;
+
     filter: drop-shadow(12px 14px 0 rgba(23, 23, 20, 0.2));
     user-select: none;
     will-change: transform;
@@ -671,14 +732,18 @@ a {
     top: 12%;
     right: 0;
     z-index: 3;
+
     display: flex;
     align-items: center;
     gap: 0.5rem;
+
     padding: 0.6rem 0.8rem;
+
     border: 2px solid var(--ink);
     background: var(--paper-light);
     font-size: 0.58rem;
     font-weight: 700;
+
     transform: rotate(8deg);
 }
 
@@ -691,12 +756,16 @@ a {
     right: 2%;
     bottom: 13%;
     z-index: 3;
+
     display: grid;
-    justify-items: center;
+    place-items: center;
     gap: 0.3rem;
+
     padding: 0.7rem;
+
     border: 2px solid var(--ink);
     background: var(--yellow);
+
     box-shadow: 4px 4px 0 var(--ink);
     transform: rotate(7deg);
 }
@@ -718,11 +787,14 @@ a {
     top: 19%;
     left: 3%;
     z-index: 4;
+
     display: grid;
     place-items: center;
+
     width: 105px;
     aspect-ratio: 1;
     background: var(--slide-accent);
+
     clip-path: polygon(
         50% 0%,
         61% 20%,
@@ -741,7 +813,9 @@ a {
         8% 17%,
         36% 22%
     );
+
     filter: drop-shadow(3px 3px 0 var(--ink));
+
     transform: rotate(-12deg);
 }
 
@@ -749,19 +823,24 @@ a {
     font-family: var(--display-font);
     font-size: 1.5rem;
     font-weight: 900;
+
     transform: rotate(-10deg);
 }
 
-/*=============== HERO DECORATIONS ===============*/
+/* decor */
+
 .hero-edition {
     position: absolute;
     top: 18%;
     left: 1rem;
     z-index: 4;
+
     font-size: 0.55rem;
     font-weight: 700;
     letter-spacing: 0.13em;
+
     writing-mode: vertical-rl;
+
     transform: rotate(180deg);
 }
 
@@ -770,6 +849,7 @@ a {
     right: 1rem;
     top: 18%;
     z-index: 4;
+
     font-size: 0.55rem;
     line-height: 1.8;
     font-weight: 700;
@@ -781,15 +861,21 @@ a {
     left: 3%;
     bottom: 13%;
     z-index: 4;
+
     display: grid;
     justify-items: center;
+
     padding: 0.6rem 1rem;
+
     border: 3px solid var(--red);
+
     color: var(--red);
+
     font-family: var(--display-font);
     font-size: 0.9rem;
     font-weight: 900;
     line-height: 0.9;
+
     transform: rotate(-12deg);
     opacity: 0.8;
 }
@@ -798,32 +884,37 @@ a {
     font-size: 1.9rem;
 }
 
-/*=============== SLIDE FOOTER ===============*/
 .slide-footer {
     position: absolute;
     right: 0;
     bottom: 0;
     left: 0;
     z-index: 5;
+
     display: flex;
     justify-content: space-between;
     padding: 1rem 3rem;
+
     border-top: 2px solid rgba(23, 23, 20, 0.25);
+
     font-size: 0.55rem;
     font-weight: 700;
     letter-spacing: 0.08em;
 }
 
-/*=============== SLIDER CONTROLS ===============*/
+/* contrls */
 .slider-controls {
     position: absolute;
     left: 50%;
     bottom: 5.3rem;
     z-index: 20;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     pointer-events: none;
+
     transform: translateX(-50%);
 }
 
@@ -836,6 +927,7 @@ a {
 
 .slider-pagination {
     gap: 0.8rem;
+
     font-family: var(--display-font);
     font-size: 1.4rem;
     font-weight: 900;
@@ -871,11 +963,15 @@ a {
 .slider-arrow {
     display: grid;
     place-items: center;
+
     width: 43px;
     height: 43px;
+
     border: 2px solid var(--ink);
     background: var(--paper-light);
+
     font-size: 1.3rem;
+
     transition:
         color var(--transition),
         background var(--transition),
@@ -888,43 +984,53 @@ a {
     transform: rotate(-5deg);
 }
 
-/*=============== SIDE LABELS ===============*/
+/* labels */
+
 .hero-side-label {
     position: absolute;
     top: 50%;
     z-index: 10;
+
     font-size: 0.5rem;
     font-weight: 700;
     letter-spacing: 0.15em;
+
     pointer-events: none;
     writing-mode: vertical-rl;
 }
 
 .hero-side-left {
     left: 1rem;
+
     transform: translateY(-50%) rotate(180deg);
 }
 
 .hero-side-right {
     right: 1rem;
+
     transform: translateY(-50%);
 }
 
-/*=============== TICKER ===============*/
+/* ticker */
+
 .ticker {
     position: relative;
     z-index: 10;
     overflow: hidden;
+
     border-block: 3px solid var(--ink);
+
     background: var(--ink);
     color: var(--yellow);
+
     transform: rotate(-1deg) scale(1.02);
 }
 
 .ticker-track {
     display: flex;
     width: max-content;
-    animation: tickerMove 28s linear infinite;
+
+    animation: move 28s linear infinite;
 }
 
 .ticker-content {
@@ -947,13 +1053,14 @@ a {
     font-size: 1rem;
 }
 
-@keyframes tickerMove {
+@keyframes move {
     to {
         transform: translateX(-50%);
     }
 }
 
-/*=============== FOOTER ===============*/
+/* footer */
+
 .footer {
     padding-block: 3rem;
     background: var(--paper);
@@ -968,6 +1075,7 @@ a {
 
 .footer-logo {
     display: grid;
+
     font-family: var(--display-font);
     font-size: 1.7rem;
     font-weight: 900;
@@ -976,6 +1084,7 @@ a {
 
 .footer-logo span {
     margin-top: 0.35rem;
+
     font-family: var(--body-font);
     font-size: 0.55rem;
     letter-spacing: 0.12em;
@@ -997,9 +1106,11 @@ a {
     place-items: center;
     width: 38px;
     height: 38px;
+
     border: 2px solid var(--ink);
     background: var(--paper-light);
     font-size: 1.1rem;
+
     transition:
         color var(--transition),
         background var(--transition),
@@ -1012,7 +1123,6 @@ a {
     transform: translateY(-4px);
 }
 
-/*=============== SWIPER ===============*/
 .hero-swiper .swiper-slide {
     opacity: 0 !important;
     pointer-events: none;
@@ -1023,7 +1133,8 @@ a {
     pointer-events: auto;
 }
 
-/*=============== RESPONSIVE: LARGE ===============*/
+/* responsive */
+
 @media screen and (min-width: 1600px) {
     :root {
         --container-width: 1400px;
@@ -1036,7 +1147,6 @@ a {
     }
 }
 
-/*=============== RESPONSIVE: LAPTOP ===============*/
 @media screen and (max-width: 1150px) {
     :root {
         --header-height: 4.8rem;
@@ -1065,7 +1175,6 @@ a {
     }
 }
 
-/*=============== RESPONSIVE: TABLET ===============*/
 @media screen and (max-width: 850px) {
     :root {
         --biggest-font: clamp(4rem, 10vw, 7rem);
@@ -1121,7 +1230,6 @@ a {
     }
 }
 
-/*=============== RESPONSIVE: MOBILE NAVIGATION ===============*/
 @media screen and (max-width: 700px) {
     .bg {
         opacity: 0.2;
@@ -1139,14 +1247,18 @@ a {
         position: absolute;
         top: 0;
         left: -100%;
+
         width: min(85%, 380px);
         height: 100dvh;
 
         z-index: 300;
+
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+
         padding: 2rem;
+
         border-right: 3px solid var(--ink);
         background: var(--paper-light);
 
@@ -1171,8 +1283,10 @@ a {
     .nav-close {
         display: grid;
         place-items: center;
+
         width: 42px;
         height: 42px;
+
         border: 2px solid var(--ink);
         background: var(--yellow);
         font-size: 1.4rem;
@@ -1197,6 +1311,7 @@ a {
         display: grid;
         gap: 0.5rem;
         padding-top: 1rem;
+
         border-top: 2px solid var(--ink);
         font-size: 0.55rem;
         font-weight: 700;
@@ -1205,8 +1320,10 @@ a {
     .nav-toggle {
         display: grid;
         place-items: center;
+
         width: 40px;
         height: 40px;
+
         border: 2px solid var(--ink);
         background: var(--yellow);
         font-size: 1.4rem;
@@ -1217,7 +1334,6 @@ a {
     }
 }
 
-/*=============== RESPONSIVE: SMALL MOBILE ===============*/
 @media screen and (max-width: 600px) {
     :root {
         --header-height: 4.5rem;
@@ -1242,6 +1358,7 @@ a {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
         gap: 0;
+
         padding-top: 8rem;
         padding-bottom: 8rem;
     }
@@ -1263,6 +1380,7 @@ a {
     .slide-description {
         max-width: 100%;
         margin-top: 1.3rem;
+
         font-size: 0.65rem;
         line-height: 1.8;
     }
@@ -1285,6 +1403,7 @@ a {
         min-height: 48px;
         padding: 0.6rem 0.8rem;
         gap: 0.7rem;
+
         font-size: 1rem;
     }
 
@@ -1312,7 +1431,7 @@ a {
 
     .product-burst {
         top: 8%;
-        left: 0;
+        left: 0%;
         width: 65px;
     }
 
@@ -1374,7 +1493,6 @@ a {
     }
 }
 
-/*=============== RESPONSIVE: VERY SMALL ===============*/
 @media screen and (max-width: 360px) {
     :root {
         --biggest-font: 3.7rem;
@@ -1402,7 +1520,6 @@ a {
     }
 }
 
-/*=============== REDUCED MOTION ===============*/
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1418,16 +1535,12 @@ a {
     }
 }
 
-/* =========================================
-   CUSTOM SCROLLBAR
-========================================= */
+/* scrollbar */
 
 :root {
     scrollbar-color: #ffd500 #171717;
     scrollbar-width: thin;
 }
-
-/* Chrome, Edge, Safari */
 
 ::-webkit-scrollbar {
     width: 10px;
