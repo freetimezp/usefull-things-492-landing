@@ -1,184 +1,635 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!--=============== FAVICON ===============-->
-        <link rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-icon" />
+        <meta name="theme-color" content="#e9dfc7" />
 
-        <!--=============== REMIXICONS - Insert link for icons ===============-->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" />
+        <meta
+            name="description"
+            content="Enter the wasteland. Explore legendary gear in a chaotic comic-book inspired product slider."
+        />
 
-        <!--=============== SWIPER CSS - Insert link for swiperjs ===============-->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+        <!--=============== GOOGLE FONTS ===============-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!--=============== REMIX ICONS ===============-->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+        />
+
+        <!--=============== SWIPER CSS ===============-->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+        />
 
         <!--=============== CSS ===============-->
         <link rel="stylesheet" href="./assets/css/style.css" />
 
-        <title>Project</title>
+        <title>Wasteland Supply</title>
     </head>
+
     <body>
-        <!--==================== HEADER ====================-->
-        <header class="header" id="header">
-            <nav class="nav container">
-                <a href="#" class="nav-logo">
-                    <img src="./assets/images/logo-nike-name.svg" alt="" />
-                </a>
+        <!--=============== PRELOADER ===============-->
+        <div class="preloader" id="preloader">
+            <div class="bg"></div>
+            <div class="preloader-content">
+                <span class="preloader-label">INITIALIZING MAYHEM</span>
 
-                <div class="nav-menu" id="nav-menu">
-                    <ul class="nav-list">
-                        <li><a href="#" class="nav-link active-link">Home</a></li>
-                        <li><a href="#" class="nav-link">Categories</a></li>
-                        <li><a href="#" class="nav-link">About Us</a></li>
-                        <li><a href="#" class="nav-link">Special</a></li>
-                        <li><a href="#" class="nav-link">Contact</a></li>
-                    </ul>
-
-                    <!-- Close -->
-                    <button class="nav-close" id="nav-close" aria-label="Close menu">
-                        <i class="ri-close-large-line"></i>
-                    </button>
+                <div class="preloader-bar">
+                    <span class="preloader-progress"></span>
                 </div>
 
+                <span class="preloader-number">00%</span>
+            </div>
+        </div>
+
+        <!--=============== BACKGROUND TEXTURE ===============-->
+
+        <div class="noise-overlay"></div>
+        <div class="halftone-overlay"></div>
+
+        <!--=============== HEADER ===============-->
+        <header class="header" id="header">
+            <nav class="nav container">
+                <!-- Logo -->
+                <a href="#" class="nav-logo" aria-label="Wasteland Supply home">
+                    <span class="nav-logo-icon">
+                        <i class="ri-crosshair-2-line"></i>
+                    </span>
+
+                    <span class="nav-logo-text">
+                        WASTELAND
+                        <span>SUPPLY CO.</span>
+                    </span>
+                </a>
+
+                <!-- Navigation -->
+                <div class="nav-menu" id="nav-menu">
+                    <div class="nav-menu-top">
+                        <span class="nav-menu-label">SERIES / #492</span>
+
+                        <button
+                            class="nav-close"
+                            id="nav-close"
+                            aria-label="Close navigation"
+                        >
+                            <i class="ri-close-large-line"></i>
+                        </button>
+                    </div>
+
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#home" class="nav-link active-link">
+                                HOME
+                                <span>01</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#collection" class="nav-link">
+                                COLLECTION
+                                <span>02</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#arsenal" class="nav-link">
+                                ARSENAL
+                                <span>03</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#about" class="nav-link">
+                                ABOUT
+                                <span>04</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-menu-bottom">
+                        <span>NO RULES. NO MERCY.</span>
+                        <span>EST. AFTER THE APOCALYPSE</span>
+                    </div>
+                </div>
+
+                <!-- Actions -->
                 <div class="nav-actions">
-                    <button class="nav-shop" aria-label="Shopping cart">
-                        <i class="ri-shopping-bag-4-fill"></i>
+                    <span class="nav-status">
+                        <span class="status-dot"></span>
+                        SYSTEM ONLINE
+                    </span>
+
+                    <button class="nav-cart" aria-label="Shopping cart">
+                        <i class="ri-shopping-bag-3-line"></i>
+                        <span class="cart-count">0</span>
                     </button>
-                    <button class="nav-search" aria-label="Search products">
-                        <i class="ri-search-line"></i>
-                    </button>
-                    <!-- Toogle button -->
-                    <button class="nav-toggle" aria-label="Toggle menu" id="nav-toggle">
-                        <i class="ri-menu-line"></i>
+
+                    <button
+                        class="nav-toggle"
+                        id="nav-toggle"
+                        aria-label="Open navigation"
+                        aria-expanded="false"
+                        aria-controls="nav-menu"
+                    >
+                        <i class="ri-menu-4-line"></i>
                     </button>
                 </div>
             </nav>
         </header>
 
-        <!--==================== MAIN ====================-->
-        <main class="main">
-            <!--==================== HOME ====================-->
-            <section class="home">
-                <div class="home-container">
-                    <div class="home-swiper swiper">
-                        <div class="swiper-wrapper">
-                            <article class="home-slider home-green swiper-slide">
-                                <div class="home-logoes">
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-1" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-2" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-3" />
-                                </div>
+        <!--=============== MAIN ===============-->
+        <main class="main" id="home">
+            <!--=============== HERO SLIDER ===============-->
+            <section class="hero" id="collection">
+                <!-- Decorative elements -->
+                <div class="hero-decoration">
+                    <span class="hero-edition">THE WASTELAND EDITION</span>
 
-                                <div class="home-image" data-swiper-parallax="-800">
-                                    <img src="assets/images/jacket-1.png" alt="" class="home-img" />
-                                </div>
+                    <span class="hero-coordinate">
+                        35° 12' 08.4" N
+                        <br />
+                        115° 32' 44.1" W
+                    </span>
 
-                                <div class="home-data container">
-                                    <div class="home-info">
-                                        <h3 class="home-name">Resistance</h3>
-                                        <p class="home-desc">
-                                            Jackets designed to withstand anything. Durable materials, reinforced seams,
-                                            and wind and rain protection to accompany you through any challenge.
-                                        </p>
+                    <div class="hero-stamp">
+                        <span>EXTREME</span>
+                        <strong>GEAR</strong>
+                        <span>WARNING!</span>
+                    </div>
+                </div>
+
+                <!-- Swiper -->
+                <div class="hero-swiper swiper">
+                    <div class="swiper-wrapper">
+                        <!-- SLIDE 01 -->
+                        <article
+                            class="hero-slide slide-yellow swiper-slide"
+                            data-theme="yellow"
+                        >
+                            <div class="slide-background">
+                                <span class="background-word">CHAOS</span>
+                                <span class="background-number">001</span>
+                            </div>
+
+                            <div class="slide-grid container">
+                                <!-- Product information -->
+                                <div class="slide-content">
+                                    <div class="slide-eyebrow">
+                                        <span class="eyebrow-line"></span>
+                                        <span>LEGENDARY DROP / 001</span>
                                     </div>
 
-                                    <p class="home-price">$110.00</p>
+                                    <h1 class="slide-title">
+                                        <span>READY</span>
+                                        <span>FOR <em>CHAOS?</em></span>
+                                    </h1>
 
-                                    <button class="home-button"><i class="ri-shopping-bag-4-fill"></i> Buy Now</button>
-                                </div>
-                            </article>
+                                    <p class="slide-description">
+                                        Built for survivors. Designed for
+                                        destruction. The ultimate wasteland
+                                        equipment for those who refuse to play
+                                        nice.
+                                    </p>
 
-                            <article class="home-slider home-orange swiper-slide">
-                                <div class="home-logoes">
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-1" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-2" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-3" />
-                                </div>
-
-                                <div class="home-image" data-swiper-parallax="-800">
-                                    <img src="assets/images/jacket-2.png" alt="" class="home-img" />
-                                </div>
-
-                                <div class="home-data container">
-                                    <div class="home-info">
-                                        <h3 class="home-name">Comfy Snug</h3>
-                                        <p class="home-desc">
-                                            Softness you feel from the first moment. These jackets hug your body with
-                                            lightweight warmth, perfect for cold days without sacrificing style.
-                                        </p>
+                                    <div class="slide-product-meta">
+                                        <span>ITEM NO. WS-001</span>
+                                        <span>QUALITY: LEGENDARY</span>
                                     </div>
 
-                                    <p class="home-price">$99.00</p>
+                                    <div class="slide-bottom">
+                                        <div class="slide-price">
+                                            <span>YOUR PRICE</span>
+                                            <strong>$110<sup>.00</sup></strong>
+                                        </div>
 
-                                    <button class="home-button"><i class="ri-shopping-bag-4-fill"></i> Buy Now</button>
+                                        <button
+                                            class="product-button"
+                                            data-product="001"
+                                        >
+                                            <span>GRAB YOUR GEAR</span>
+                                            <i
+                                                class="ri-arrow-right-up-line"
+                                            ></i>
+                                        </button>
+                                    </div>
                                 </div>
-                            </article>
 
-                            <article class="home-slider home-sky-blue swiper-slide">
-                                <div class="home-logoes">
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-1" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-2" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-3" />
-                                </div>
+                                <!-- Product image -->
+                                <div class="slide-visual">
+                                    <div class="visual-circle"></div>
 
-                                <div class="home-image" data-swiper-parallax="-800">
-                                    <img src="assets/images/jacket-3.png" alt="" class="home-img" />
-                                </div>
+                                    <span class="visual-label">
+                                        DON'T PANIC
+                                        <i class="ri-arrow-down-line"></i>
+                                    </span>
 
-                                <div class="home-data container">
-                                    <div class="home-info">
-                                        <h3 class="home-name">Relaxed Fit</h3>
-                                        <p class="home-desc">
-                                            Uncompromising comfort with a relaxed fit that gives you freedom of
-                                            movement. Ideal for a casual, modern look that adapts to your daily routine.
-                                        </p>
+                                    <div class="product-shadow"></div>
+
+                                    <img
+                                        src="./assets/images/product-01.png"
+                                        alt="Legendary wasteland survival jacket"
+                                        class="product-image"
+                                        draggable="false"
+                                    />
+
+                                    <div class="product-burst">
+                                        <span>BOOM!</span>
                                     </div>
 
-                                    <p class="home-price">$105.00</p>
-
-                                    <button class="home-button"><i class="ri-shopping-bag-4-fill"></i> Buy Now</button>
+                                    <div class="product-tag">
+                                        <span>01</span>
+                                        <span>TOP PICK</span>
+                                    </div>
                                 </div>
-                            </article>
+                            </div>
 
-                            <article class="home-slider home-purple swiper-slide">
-                                <div class="home-logoes">
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-1" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-2" />
-                                    <img src="assets/images/logo-nike.svg" alt="" class="home-logo-3" />
-                                </div>
+                            <div class="slide-footer">
+                                <span>WASTELAND SUPPLY CO.®</span>
+                                <span>MADE FOR THE UNFORTUNATE</span>
+                            </div>
+                        </article>
 
-                                <div class="home-image" data-swiper-parallax="-800">
-                                    <img src="assets/images/jacket-4.png" alt="" class="home-img" />
-                                </div>
+                        <!-- SLIDE 02 -->
+                        <article
+                            class="hero-slide slide-red swiper-slide"
+                            data-theme="red"
+                        >
+                            <div class="slide-background">
+                                <span class="background-word">DANGER</span>
+                                <span class="background-number">002</span>
+                            </div>
 
-                                <div class="home-data container">
-                                    <div class="home-info">
-                                        <h3 class="home-name">Protective Type</h3>
-                                        <p class="home-desc">
-                                            More than a jacket, a barrier against the weather. Designed to offer maximum
-                                            protection with thermal and waterproof technology, keeping you safe.
-                                        </p>
+                            <div class="slide-grid container">
+                                <div class="slide-content">
+                                    <div class="slide-eyebrow">
+                                        <span class="eyebrow-line"></span>
+                                        <span>RARE DROP / 002</span>
                                     </div>
 
-                                    <p class="home-price">$130.00</p>
+                                    <h2 class="slide-title">
+                                        <span>STAY</span>
+                                        <span><em>UNTOUCHABLE.</em></span>
+                                    </h2>
 
-                                    <button class="home-button"><i class="ri-shopping-bag-4-fill"></i> Buy Now</button>
+                                    <p class="slide-description">
+                                        No second chances in the wasteland. Get
+                                        yourself something that keeps you alive
+                                        when everything goes completely
+                                        sideways.
+                                    </p>
+
+                                    <div class="slide-product-meta">
+                                        <span>ITEM NO. WS-002</span>
+                                        <span>QUALITY: EPIC</span>
+                                    </div>
+
+                                    <div class="slide-bottom">
+                                        <div class="slide-price">
+                                            <span>YOUR PRICE</span>
+                                            <strong>$99<sup>.00</sup></strong>
+                                        </div>
+
+                                        <button
+                                            class="product-button"
+                                            data-product="002"
+                                        >
+                                            <span>GRAB YOUR GEAR</span>
+                                            <i
+                                                class="ri-arrow-right-up-line"
+                                            ></i>
+                                        </button>
+                                    </div>
                                 </div>
-                            </article>
+
+                                <div class="slide-visual">
+                                    <div class="visual-circle"></div>
+
+                                    <span class="visual-label">
+                                        NO MERCY
+                                        <i class="ri-arrow-down-line"></i>
+                                    </span>
+
+                                    <div class="product-shadow"></div>
+
+                                    <img
+                                        src="./assets/images/product-02.png"
+                                        alt="Epic red wasteland equipment"
+                                        class="product-image"
+                                        draggable="false"
+                                    />
+
+                                    <div class="product-burst">
+                                        <span>RAGE!</span>
+                                    </div>
+
+                                    <div class="product-tag">
+                                        <span>02</span>
+                                        <span>RARE FIND</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="slide-footer">
+                                <span>WASTELAND SUPPLY CO.®</span>
+                                <span>NO RULES. NO MERCY.</span>
+                            </div>
+                        </article>
+
+                        <!-- SLIDE 03 -->
+                        <article
+                            class="hero-slide slide-blue swiper-slide"
+                            data-theme="blue"
+                        >
+                            <div class="slide-background">
+                                <span class="background-word">SURVIVE</span>
+                                <span class="background-number">003</span>
+                            </div>
+
+                            <div class="slide-grid container">
+                                <div class="slide-content">
+                                    <div class="slide-eyebrow">
+                                        <span class="eyebrow-line"></span>
+                                        <span>EPIC DROP / 003</span>
+                                    </div>
+
+                                    <h2 class="slide-title">
+                                        <span>BREAK</span>
+                                        <span>THE <em>RULES.</em></span>
+                                    </h2>
+
+                                    <p class="slide-description">
+                                        This collection is made for those who
+                                        take the long road through the strangest
+                                        corners of the wasteland.
+                                    </p>
+
+                                    <div class="slide-product-meta">
+                                        <span>ITEM NO. WS-003</span>
+                                        <span>QUALITY: EPIC</span>
+                                    </div>
+
+                                    <div class="slide-bottom">
+                                        <div class="slide-price">
+                                            <span>YOUR PRICE</span>
+                                            <strong>$105<sup>.00</sup></strong>
+                                        </div>
+
+                                        <button
+                                            class="product-button"
+                                            data-product="003"
+                                        >
+                                            <span>GRAB YOUR GEAR</span>
+                                            <i
+                                                class="ri-arrow-right-up-line"
+                                            ></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="slide-visual">
+                                    <div class="visual-circle"></div>
+
+                                    <span class="visual-label">
+                                        STAY WILD
+                                        <i class="ri-arrow-down-line"></i>
+                                    </span>
+
+                                    <div class="product-shadow"></div>
+
+                                    <img
+                                        src="./assets/images/product-03.png"
+                                        alt="Epic blue wasteland equipment"
+                                        class="product-image"
+                                        draggable="false"
+                                    />
+
+                                    <div class="product-burst">
+                                        <span>WILD!</span>
+                                    </div>
+
+                                    <div class="product-tag">
+                                        <span>03</span>
+                                        <span>FIELD TESTED</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="slide-footer">
+                                <span>WASTELAND SUPPLY CO.®</span>
+                                <span>SURVIVAL IS OPTIONAL</span>
+                            </div>
+                        </article>
+
+                        <!-- SLIDE 04 -->
+                        <article
+                            class="hero-slide slide-purple swiper-slide"
+                            data-theme="purple"
+                        >
+                            <div class="slide-background">
+                                <span class="background-word">LEGEND</span>
+                                <span class="background-number">004</span>
+                            </div>
+
+                            <div class="slide-grid container">
+                                <div class="slide-content">
+                                    <div class="slide-eyebrow">
+                                        <span class="eyebrow-line"></span>
+                                        <span>MYTHIC DROP / 004</span>
+                                    </div>
+
+                                    <h2 class="slide-title">
+                                        <span>RULE</span>
+                                        <span>THE <em>WASTE.</em></span>
+                                    </h2>
+
+                                    <p class="slide-description">
+                                        For the ones who never back down.
+                                        Maximum protection, maximum attitude,
+                                        and absolutely zero interest in
+                                        following the rules.
+                                    </p>
+
+                                    <div class="slide-product-meta">
+                                        <span>ITEM NO. WS-004</span>
+                                        <span>QUALITY: MYTHIC</span>
+                                    </div>
+
+                                    <div class="slide-bottom">
+                                        <div class="slide-price">
+                                            <span>YOUR PRICE</span>
+                                            <strong>$130<sup>.00</sup></strong>
+                                        </div>
+
+                                        <button
+                                            class="product-button"
+                                            data-product="004"
+                                        >
+                                            <span>GRAB YOUR GEAR</span>
+                                            <i
+                                                class="ri-arrow-right-up-line"
+                                            ></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="slide-visual">
+                                    <div class="visual-circle"></div>
+
+                                    <span class="visual-label">
+                                        GO LEGENDARY
+                                        <i class="ri-arrow-down-line"></i>
+                                    </span>
+
+                                    <div class="product-shadow"></div>
+
+                                    <img
+                                        src="./assets/images/product-04.png"
+                                        alt="Mythic purple wasteland equipment"
+                                        class="product-image"
+                                        draggable="false"
+                                    />
+
+                                    <div class="product-burst">
+                                        <span>WOW!</span>
+                                    </div>
+
+                                    <div class="product-tag">
+                                        <span>04</span>
+                                        <span>MYTHIC ITEM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="slide-footer">
+                                <span>WASTELAND SUPPLY CO.®</span>
+                                <span>WELCOME TO THE CHAOS</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!--=============== SLIDER CONTROLS ===============-->
+                    <div class="slider-controls container">
+                        <div class="slider-pagination">
+                            <span class="pagination-current">01</span>
+
+                            <div class="pagination-track">
+                                <span class="pagination-progress"></span>
+                            </div>
+
+                            <span class="pagination-total">04</span>
                         </div>
 
-                        <!-- pagination -->
-                        <div class="swiper-pagination"></div>
+                        <div class="slider-navigation">
+                            <button
+                                class="slider-arrow slider-prev"
+                                aria-label="Previous slide"
+                            >
+                                <i class="ri-arrow-left-line"></i>
+                            </button>
+
+                            <button
+                                class="slider-arrow slider-next"
+                                aria-label="Next slide"
+                            >
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--=============== SIDE LABELS ===============-->
+                <div class="hero-side-label hero-side-left">
+                    <span>WELCOME TO THE WASTELAND</span>
+                </div>
+
+                <div class="hero-side-label hero-side-right">
+                    <span>SCROLL AT YOUR OWN RISK</span>
+                </div>
+            </section>
+
+            <!--=============== BOTTOM TICKER ===============-->
+            <section class="ticker" id="arsenal">
+                <div class="ticker-track">
+                    <div class="ticker-content">
+                        <span>NO RULES</span>
+                        <i class="ri-star-fill"></i>
+                        <span>JUST CHAOS</span>
+                        <i class="ri-star-fill"></i>
+                        <span>STAY LEGENDARY</span>
+                        <i class="ri-star-fill"></i>
+                        <span>WELCOME TO THE WASTELAND</span>
+                        <i class="ri-star-fill"></i>
+                    </div>
+
+                    <div class="ticker-content" aria-hidden="true">
+                        <span>NO RULES</span>
+                        <i class="ri-star-fill"></i>
+                        <span>JUST CHAOS</span>
+                        <i class="ri-star-fill"></i>
+                        <span>STAY LEGENDARY</span>
+                        <i class="ri-star-fill"></i>
+                        <span>WELCOME TO THE WASTELAND</span>
+                        <i class="ri-star-fill"></i>
+                    </div>
+
+                    <div class="ticker-content" aria-hidden="true">
+                        <span>NO RULES</span>
+                        <i class="ri-star-fill"></i>
+                        <span>JUST CHAOS</span>
+                        <i class="ri-star-fill"></i>
+                        <span>STAY LEGENDARY</span>
+                        <i class="ri-star-fill"></i>
+                        <span>WELCOME TO THE WASTELAND</span>
+                        <i class="ri-star-fill"></i>
                     </div>
                 </div>
             </section>
+
+            <!--=============== FOOTER ===============-->
+            <footer class="footer" id="about">
+                <div class="footer-container container">
+                    <a href="#" class="footer-logo">
+                        WASTELAND
+                        <span>SUPPLY CO.</span>
+                    </a>
+
+                    <p class="footer-copy">
+                        © 2026 WASTELAND SUPPLY CO. ALL RIGHTS RESERVED.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+
+                        <a href="#" aria-label="Twitter">
+                            <i class="ri-twitter-x-line"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <i class="ri-youtube-line"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
         </main>
 
-        <!--=============== GSAP - Insert link for animations ===============-->
+        <!--=============== GSAP ===============-->
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 
-        <!--=============== SWIPER JS - Insert link for swiperjs ===============-->
+        <!--=============== SWIPER ===============-->
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
         <!--=============== MAIN JS ===============-->
